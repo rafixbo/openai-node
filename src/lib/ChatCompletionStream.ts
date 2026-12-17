@@ -1456,10 +1456,6 @@ export class ChatCompletionStream<ParsedT = null>
 
       if (choiceSnapshot.finish_reason) {
         this.#emitContentDoneEvents(choiceSnapshot);
-
-        if (state.current_tool_call_index != null) {
-          this.#emitToolCallDoneEvent(choiceSnapshot, state.current_tool_call_index);
-        }
       }
 
       for (const toolCall of capturedToolCalls) {
@@ -1503,6 +1499,12 @@ export class ChatCompletionStream<ParsedT = null>
         } else if (toolCallSnapshot.type !== 'custom') {
           assertNever(toolCallSnapshot);
         }
+      }
+
+      // Emit after this chunk's tool-call deltas: a chunk can carry both
+      // the final arguments and the finish reason.
+      if (choiceSnapshot.finish_reason && state.current_tool_call_index != null) {
+        this.#emitToolCallDoneEvent(choiceSnapshot, state.current_tool_call_index);
       }
     }
   }

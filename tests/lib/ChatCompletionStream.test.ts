@@ -1521,6 +1521,59 @@ describe('.stream()', () => {
     },
   );
 
+  it('emits function arguments done when the tool call and finish reason share a chunk', async () => {
+    const chunks = [
+      customToolChunk({ role: 'assistant', content: '' }),
+      customToolChunk(
+        {
+          tool_calls: [
+            {
+              index: 0,
+              id: 'call_lookup',
+              type: 'function',
+              function: { name: 'lookup', arguments: '{' },
+            },
+          ],
+        },
+        null,
+      ),
+      customToolChunk({ tool_calls: [{ index: 0, function: { arguments: '}' } }] }, 'tool_calls'),
+    ];
+    const stream = ChatCompletionStream.createChatCompletion(mockStreamingClient(chunks), {
+      model: 'gpt-test',
+      messages: [{ role: 'user', content: 'Look up' }],
+      tools: [
+        {
+          type: 'function',
+          function: {
+            name: 'lookup',
+            strict: true,
+            parameters: {
+              type: 'object',
+              properties: {},
+              required: [],
+              additionalProperties: false,
+            },
+          },
+        },
+      ],
+    });
+    const events: string[] = [];
+    stream.on('tool_calls.function.arguments.delta', () => events.push('delta'));
+    stream.on('tool_calls.function.arguments.done', (event) => {
+      events.push('done');
+      expect(event).toEqual({
+        name: 'lookup',
+        index: 0,
+        arguments: '{}',
+        parsed_arguments: {},
+      });
+    });
+
+    await stream.finalChatCompletion();
+    expect(events).toEqual(['delta', 'delta', 'done']);
+  });
+
   it('preserves interleaved non-strict tool completion notifications', async () => {
     const fragments = [
       { index: 0, arguments: '{"city":' },
