@@ -1,5 +1,24 @@
 # Changelog
 
+## [7.77.1](https://github.com/openai/openai-node/compare/v7.77.0...v7.77.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **api:** use Retry-After when retry-after-ms is invalid ([#3315](https://github.com/openai/openai-node/issues/3315)) ([8071af7](https://github.com/openai/openai-node/commit/8071af71a6d0594c4a28d7e3d765b24ca9b57b46))
+* **examples:** flag malformed image URLs and point to the schema root ([#3318](https://github.com/openai/openai-node/issues/3318)) ([002d942](https://github.com/openai/openai-node/commit/002d942d0847144a9bca47ab3511d575168ec46e))
+* **examples:** report when the API removes reasoning from a follow-up ([#3317](https://github.com/openai/openai-node/issues/3317)) ([41ad89d](https://github.com/openai/openai-node/commit/41ad89d38ff699dbc7f0f241003d55c735365190))
+
+
+### Chores
+
+* **examples:** warn about scheduled model shutdowns during type checks ([#3311](https://github.com/openai/openai-node/issues/3311)) ([a71bdd0](https://github.com/openai/openai-node/commit/a71bdd00931a73c6cdf0c600309e3cacab91b629))
+
+
+### Documentation
+
+* **examples:** avoid partial conversation history and duplicate audio requests ([#3313](https://github.com/openai/openai-node/issues/3313)) ([355b250](https://github.com/openai/openai-node/commit/355b250abfdcc5db18b1a01b30cc161d94a13b07))
+
 ## [7.77.0](https://github.com/openai/openai-node/compare/v7.76.0...v7.77.0) (2026-12-16)
 
 
